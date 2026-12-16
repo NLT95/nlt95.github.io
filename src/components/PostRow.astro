@@ -1,0 +1,15 @@
+---
+import Cover from './Cover.astro';
+import { category, categoryUrl, formatDate, postUrl, readingMinutes, type Post } from '../lib/site';
+interface Props { post: Post }
+const { post } = Astro.props;
+const c = category(post.data.category);
+---
+<article class="row">
+  <div class="thumb"><Cover name={post.data.cover} /></div>
+  <div class="body">
+    <div class="meta-line"><a class="cat" href={categoryUrl(c.slug)}>{c.name}</a><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time><span>{readingMinutes(post.body)} phút đọc</span></div>
+    <h3><a href={postUrl(post)}>{post.data.title}</a></h3>
+    <p>{post.data.description}</p>
+  </div>
+</article>

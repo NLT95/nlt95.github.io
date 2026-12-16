@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { CATEGORIES, categoryUrl, getPosts } from '../lib/site';
+const posts = await getPosts();
+---
+<Base title="Tất cả bài viết" nav="blog">
+  <main class="wrap">
+    <header style="padding:clamp(56px,8vw,96px) 0 0">
+      <h1 style="font-size:clamp(46px,7vw,96px);line-height:1;letter-spacing:-0.02em">Tất cả bài viết</h1>
+      <p class="mute" style="margin-top:16px;font-size:clamp(19px,1.9vw,23px);line-height:1.5;max-width:600px">{posts.length} bài, mới nhất ở trên. Chọn một chuyên mục để đọc theo chủ đề.</p>
+    </header>
+    <nav aria-label="Các chuyên mục" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:28px">
+      {CATEGORIES.map((x) => <a href={categoryUrl(x.slug)} style="min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:20px;border:1px solid var(--line)">{x.name}</a>)}
+    </nav>
+    <div style="max-width:860px;margin-top:24px"><PostList posts={posts} /></div>
+  </main>
+</Base>

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Không tìm thấy trang" letter={false}>
+  <main class="wrap" style="padding:clamp(72px,10vw,140px) 24px 0">
+    <svg aria-hidden="true" viewBox="0 0 120 120" width="96" fill="none" stroke-width="2.4" stroke-linecap="round" style="stroke:var(--red)"><path d="M74 14A48 48 0 1 0 106 46"/></svg>
+    <h1 style="margin-top:24px;font-size:clamp(40px,6vw,72px);line-height:1.05">Trang này không có ở đây.</h1>
+    <p class="mute" style="margin-top:16px;font-size:20px;max-width:520px">Có lẽ đường dẫn đã đổi, hoặc trang chưa từng tồn tại. Như mọi thứ khác, cũng là vô thường.</p>
+    <a class="btn solid" style="margin-top:28px" href="/">Về trang chủ</a>
+  </main>
+</Base>

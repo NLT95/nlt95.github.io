@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Placeholder from '../components/Placeholder.astro';
+import { SITE } from '../lib/site';
+const ways = [
+  ['Email', SITE.email && `mailto:${SITE.email}`, SITE.email],
+  ['Facebook', SITE.facebook, 'Nhắn tin trên Facebook'],
+  ['Telegram', SITE.telegram, 'Kênh Telegram'],
+  ['TikTok', SITE.tiktok, 'TikTok'],
+].filter(([, u]) => u);
+---
+<Base title="Liên hệ" nav="contact">
+  <main class="wrap">
+    <header style="padding:clamp(56px,8vw,96px) 0 0;max-width:760px">
+      <h1 style="font-size:clamp(46px,7vw,96px);line-height:1;letter-spacing:-0.02em">Liên hệ</h1>
+      <p class="mute" style="margin-top:16px;font-size:clamp(19px,1.9vw,23px);line-height:1.5">Bạn có câu hỏi, góp ý về bài viết, hay muốn giới thiệu một cuốn sách hay? Mình đọc hết thư và trả lời khi có thể.</p>
+    </header>
+    <div style="max-width:760px;margin-top:40px">
+      {ways.length
+        ? ways.map(([n, u, t]) => <a href={u} style="display:flex;justify-content:space-between;gap:16px;padding:20px 0;border-top:1px solid var(--line);font-size:21px"><span style="font-family:var(--serif)">{n}</span><span class="acc">{t}</span></a>)
+        : <p style="padding:20px 0;border-top:1px solid var(--line)"><Placeholder>[Email, Facebook, Telegram của bạn]</Placeholder></p>}
+      <p class="mute" style="margin-top:28px;font-size:15px;line-height:1.6">Mình không tư vấn mua bán mã cụ thể, mong bạn thông cảm.</p>
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,19 @@
+---
+// Hình minh hoạ nét vẽ cho bài viết. Chọn bằng "cover:" trong bài.
+interface Props { name?: string; label?: string; wide?: boolean }
+const { name = 'vong-tron', label, wide = false } = Astro.props;
+const a11y = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' };
+---
+{wide && name === 'bac-thang' ? (
+  <svg class="cover" viewBox="0 0 640 260" stroke-width="2" {...a11y}><path d="M40 214H600" opacity=".5"/><path d="M40 170C110 80 160 220 240 140S360 90 410 160S520 60 600 96" opacity=".35"/><path d="M70 204h56v-18h56v-18h56v-18h56v-18h56v-18h56v-18h56v-18h40"/><g class="af" stroke="none"><circle cx="70" cy="204" r="4"/><circle cx="126" cy="186" r="4"/><circle cx="182" cy="168" r="4"/><circle cx="238" cy="150" r="4"/><circle cx="294" cy="132" r="4"/><circle cx="350" cy="114" r="4"/><circle cx="406" cy="96" r="4"/><circle cx="462" cy="78" r="4"/></g><circle class="rf" cx="548" cy="56" r="18"/></svg>
+) : (
+  <svg class="cover" viewBox="0 0 320 200" stroke-width="2" {...a11y}>
+    {name === 'bac-thang' && <Fragment><path d="M24 160H296" opacity=".5"/><path d="M24 120C60 70 90 150 130 100S200 62 230 110S280 52 296 72" opacity=".35"/><path d="M40 150h32v-12h32v-12h32v-12h32v-12h32v-12h32" stroke-width="1.6"/><g class="af" stroke="none"><circle cx="40" cy="150" r="3"/><circle cx="72" cy="138" r="3"/><circle cx="104" cy="126" r="3"/><circle cx="136" cy="114" r="3"/><circle cx="168" cy="102" r="3"/><circle cx="200" cy="90" r="3"/><circle cx="232" cy="78" r="3"/></g><circle class="rf" cx="270" cy="46" r="12"/></Fragment>}
+    {name === 'la-bo-de' && <Fragment><path d="M160 30C200 30 236 66 222 108C212 138 184 152 166 178L160 192L154 178C136 152 108 138 98 108C84 66 120 30 160 30Z"/><path d="M160 40V184M160 80L190 62M160 80L130 62M160 112L200 92M160 112L120 92" stroke-width="1.4"/><path class="r" d="M30 58L70 74L96 68L134 104L176 96L214 136L250 128L292 166"/></Fragment>}
+    {name === 'sach-mo' && <Fragment><path d="M60 150C100 135 140 140 160 152C180 140 220 135 260 150V70C220 55 180 60 160 72C140 60 100 55 60 70Z"/><path d="M160 72V152M82 88H140M82 104H140M82 120H124M180 88H238M180 104H238M180 120H222" stroke-width="1.4"/><path class="r" d="M176 132H236M286 80l-8 16"/></Fragment>}
+    {name === 'ca-phe' && <Fragment><rect x="190" y="34" width="92" height="100"/><path d="M236 34V134M190 84H282M40 168H300"/><circle class="rf" cx="258" cy="58" r="10"/><path d="M70 120h64v18a32 32 0 0 1-64 0z"/><path d="M134 128a11 11 0 0 1 0 22M90 108c-6-10 6-14 0-24M112 108c-6-10 6-14 0-24" stroke-width="1.4"/></Fragment>}
+    {name === 'danh-muc' && <Fragment><circle cx="160" cy="100" r="60" pathLength="100" stroke-width="3" stroke-dasharray="55 45"/><circle class="r" cx="160" cy="100" r="60" pathLength="100" stroke-width="3" stroke-dasharray="25 75" stroke-dashoffset="-58"/><circle cx="160" cy="100" r="60" pathLength="100" stroke-width="3" stroke-dasharray="11 89" stroke-dashoffset="-86" opacity=".5"/></Fragment>}
+    {name === 'nen-gia' && <Fragment><path d="M60 40V100M100 60V120M140 50V96M180 76V130M260 96V176" stroke-width="1.4"/><rect x="52" y="52" width="16" height="36"/><rect x="92" y="70" width="16" height="38"/><rect x="132" y="58" width="16" height="28"/><rect x="172" y="86" width="16" height="34"/><rect class="rf" x="252" y="110" width="16" height="50"/><path class="r" d="M30 140H300" stroke-dasharray="6 6"/></Fragment>}
+    {name === 'vong-tron' && <Fragment><path d="M30 120L50 96L66 136L84 90L100 130L120 104C150 120 180 92 210 104" opacity=".5"/><path class="r" d="M210 104A40 40 0 1 1 240 134" stroke-width="2.4"/></Fragment>}
+  </svg>
+)}

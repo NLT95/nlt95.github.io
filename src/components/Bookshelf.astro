@@ -1,0 +1,39 @@
+---
+import { SHELF, LEANING, LYING, BOOK_OF_MONTH as B } from '../data/books';
+import { categoryUrl } from '../lib/site';
+const shelfLink = categoryUrl('ke-sach-hay');
+---
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:48px 64px;margin-top:40px">
+  <div style="flex:0 1 560px;min-width:0;max-width:100%">
+    <div class="shelf-wall">
+      <div class="shelf-row" role="list" aria-label="Các cuốn trên kệ">
+        {SHELF.map((b) => (
+          <a role="listitem" href={shelfLink} class="spine" aria-label={`${b.t}, ${b.a}`} style={`width:${b.w}px;height:${b.h}px;background-color:${b.bg};color:${b.fg};--band:${b.band}`}><span class="st">{b.t}</span><span class="sa">{b.a}</span></a>
+        ))}
+        <a role="listitem" href={shelfLink} class="spine lean" aria-label={`${LEANING.t}, ${LEANING.a}`} style={`width:${LEANING.w}px;height:${LEANING.h}px;background-color:${LEANING.bg};color:${LEANING.fg};--band:${LEANING.band}`}><span class="st">{LEANING.t}</span><span class="sa">{LEANING.a}</span></a>
+        <div aria-hidden="true" style="margin-left:auto;display:flex;flex-direction:column;align-items:flex-end">
+          {LYING.map((b) => <span class="flat" style={`width:${b.w}px;height:${b.h}px;background-color:${b.bg};color:${b.fg}`}>{b.t}</span>)}
+        </div>
+      </div>
+    </div>
+    <div class="plank-top" aria-hidden="true"></div>
+    <div class="plank-front" aria-hidden="true"></div>
+  </div>
+  <div style="flex:1 1 380px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-end">
+    <div aria-hidden="true" class="book3d">
+      <div class="bc" style={`background-color:${B.coverColor}`}>
+        <span style="font-family:var(--serif);font-size:22px;line-height:1.1">{B.title}</span>
+        <svg width="64" height="64" viewBox="0 0 56 56" fill="none" stroke="#E7D29A" stroke-width="1.5" stroke-linecap="round"><path d="M34 6A22 22 0 1 0 50 22"/></svg>
+        <span style="font-size:12px;letter-spacing:.04em;color:#E7D29A">{B.author.toUpperCase()}</span>
+      </div>
+      <div class="pages"></div>
+    </div>
+    <div style="flex:1 1 200px">
+      <p class="mute" style="font-size:15px">Sách hay tháng này</p>
+      <h3 style="margin-top:4px;font-size:28px;line-height:1.15">{B.title}</h3>
+      <p class="mute" style="margin-top:4px">{B.author}</p>
+      <p style="margin-top:12px;font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.5">{B.quote}</p>
+      <a class="more" style="margin-top:6px" href={`/bai-viet/${B.post}/`}>Đọc ghi chép</a>
+    </div>
+  </div>
+</div>
