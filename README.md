@@ -13,7 +13,7 @@ Tạo một file `.md` trong `src/content/posts/`. Tên file là đường dẫn
 title: Tên bài viết
 description: Một hai câu tóm tắt, hiện ở danh sách bài và khi chia sẻ link.
 date: 2026-12-20
-category: dau-tu        # trading | dau-tu | suy-nghi-ngan | ke-sach-hay | dao-phat
+category: dau-tu        # trading | dau-tu | tho-nguyen-life | ke-sach-hay | dao-phat
 cover: bac-thang        # bac-thang | la-bo-de | sach-mo | ca-phe | danh-muc | nen-gia | vong-tron
 featured: false         # true để hiện ở "Những bài nổi bật"
 draft: false            # true để cất bài, chưa đăng

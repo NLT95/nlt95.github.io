@@ -2,7 +2,7 @@
 title: Một buổi sáng không mở bảng giá
 description: Thử một ngày không xem thị trường. Cà phê ngon hơn, và danh mục vẫn ở đó lúc chiều.
 date: 2026-11-20
-category: suy-nghi-ngan
+category: tho-nguyen-life
 cover: ca-phe
 ---
 
