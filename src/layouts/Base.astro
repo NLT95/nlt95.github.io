@@ -1,10 +1,10 @@
 ---
 import '../styles/global.css';
-import { SITE } from '../lib/site';
+import { SITE, CATEGORIES, categoryUrl } from '../lib/site';
 import Newsletter from '../components/Newsletter.astro';
 interface Props { title?: string; description?: string; nav?: string; letter?: boolean; type?: string }
 const { title, description = SITE.description, nav = '', letter = true, type = 'website' } = Astro.props;
-const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | ${SITE.tagline}`;
+const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const links = [
   { href: '/', label: 'Trang chủ', key: 'home' },
@@ -30,6 +30,7 @@ const socials = [
   <meta property="og:type" content={type}>
   <meta property="og:url" content={canonical}>
   <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content={SITE.title}>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml">
   <meta name="theme-color" content="#F5F6F7" media="(prefers-color-scheme: light)">
@@ -52,7 +53,18 @@ const socials = [
       <a class="brand" href="/">
         <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" style="stroke:var(--red)" stroke-width="2.2" stroke-linecap="round"><path d="M14.5 3.4A9 9 0 1 0 20.6 9"/></svg>{SITE.name}</a>
       <nav class="main-nav" aria-label="Trang chính">
-        {links.map((l) => <a href={l.href} aria-current={l.key === nav ? 'page' : undefined}>{l.label}</a>)}
+        {links.map((l) => l.key === 'blog' ? (
+          <div class="dd" data-dd>
+            <a href={l.href} aria-current={l.key === nav ? 'page' : undefined}>{l.label}</a>
+            <button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-blog" aria-label="Mở danh sách chuyên mục">
+              <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
+            </button>
+            <ul id="dd-blog" class="dd-menu">
+              <li><a href="/blog/">Tất cả bài viết</a></li>
+              {CATEGORIES.map((c) => <li><a href={categoryUrl(c.slug)}><span class="n">{c.name}</span><span class="b">{c.blurb}</span></a></li>)}
+            </ul>
+          </div>
+        ) : <a href={l.href} aria-current={l.key === nav ? 'page' : undefined}>{l.label}</a>)}
       </nav>
       <div class="tools">
         <button type="button" class="icon-btn" aria-label="Tìm kiếm" aria-expanded="false" aria-controls="tim" data-search-toggle>
@@ -109,6 +121,15 @@ const socials = [
       root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
       localStorage.setItem('theme', root.dataset.theme);
       sync();
+    });
+
+    // Menu Blog sổ xuống
+    document.querySelectorAll<HTMLElement>('[data-dd]').forEach((dd) => {
+      const b = dd.querySelector<HTMLButtonElement>('.dd-btn')!;
+      const set = (open: boolean) => { dd.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); };
+      b.addEventListener('click', (e) => { e.stopPropagation(); set(!dd.classList.contains('open')); });
+      document.addEventListener('click', (e) => { if (!dd.contains(e.target as Node)) set(false); });
+      dd.addEventListener('keydown', (e) => { if (e.key === 'Escape') { set(false); b.focus(); } });
     });
 
     // Tìm kiếm, không phân biệt dấu

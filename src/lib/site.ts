@@ -4,7 +4,8 @@ export type Post = CollectionEntry<'posts'>;
 
 export const SITE = {
   name: 'Thọ Nguyễn',
-  tagline: 'Thọ Nguyễn và những suy nghĩ...',
+  // Tên hiện trên tab trình duyệt
+  title: 'Thọ Nguyễn Life',
   description:
     'Ghi chép của một người vừa nhìn bảng giá vừa tập ngồi yên. Về đầu tư, trading, Đạo Phật và những cuốn sách đọc chậm.',
   // Điền link khi có. Để trống thì nút tương ứng sẽ tự ẩn.

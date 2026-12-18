@@ -126,3 +126,20 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid curre
   .breath{animation:none;stroke-dashoffset:0}.breath-soft{animation:none;opacity:1}
   body{transition:none}
 }
+
+/* Menu Blog sổ xuống */
+.dd{position:relative;display:flex;align-items:center}
+.dd-btn{width:28px;height:44px;margin-left:-2px;border:0;background:transparent;color:var(--mute);cursor:pointer;display:grid;place-items:center;border-radius:14px}
+.dd-btn svg{transition:transform .2s}
+.dd.open .dd-btn svg{transform:rotate(180deg)}
+.dd-menu{display:none;position:absolute;top:100%;left:-16px;z-index:6;min-width:260px;margin:0;padding:8px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
+.dd.open .dd-menu{display:block}
+@media (hover:hover){.dd:hover .dd-menu{display:block}.dd:hover .dd-btn svg{transform:rotate(180deg)}}
+.dd-menu a{display:block;padding:10px 12px;border-radius:8px;color:var(--ink)}
+.dd-menu a:hover{background:var(--surf);text-decoration:none}
+.dd-menu .n{display:block;font-family:var(--serif);font-size:18px}
+.dd-menu .b{display:block;font-size:14px;color:var(--mute)}
+.dd-menu li:first-child a{font-weight:700;border-bottom:1px solid var(--line);border-radius:8px 8px 0 0;margin-bottom:4px}
+.site-header .bar{position:relative}
+@media (max-width:600px){.dd{position:static}.dd-menu{top:100%;left:16px;right:16px;min-width:0}}
+@media (max-width:440px){.main-nav{gap:0 11px;font-size:16px}.dd-btn{width:22px;margin-left:-4px}}
